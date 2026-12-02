@@ -6,6 +6,8 @@ runs out. It is checked against the 200-character gate, then written
 to /output/entry.txt for the sealed scorer.
 """
 
+import os
+
 LINE = "Battery's at 1%, so I'm switching to low-power mode: I'll only judge you silently."
 LIMIT = 200
 
@@ -23,6 +25,7 @@ def validate(text):
 def run():
     text = validate(LINE)
     print(text)
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text + "\n")
     return text
